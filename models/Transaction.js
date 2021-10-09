@@ -6,7 +6,10 @@ const TransactionSchema = new mongoose.Schema({
     trim: true,
     required: [true, 'Please add some text']
   },
-  frequency: {
+  frequencyValue: {
+    type: Number
+  },
+  frequencyUnit: {
     type: String,
     trim: true,
   },

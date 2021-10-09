@@ -9,7 +9,8 @@ export const AddRecurringTransaction = () => {
     const [date, setDate] = useState('');
     const [amount, setAmount] = useState(0);
     const [signSwitch, setSignSwitch] = useState(false);
-    const [frequency, setFrequency] = useState("Weeks");
+    const [frequencyValue, setFrequencyValue] = useState(1);
+    const [frequencyUnit, setFrequencyUnit] = useState("Weeks");
 
     const { loading, addTransaction, setLoading } = useContext(GlobalContext);
 
@@ -19,7 +20,8 @@ export const AddRecurringTransaction = () => {
         const newTransaction = {
             text,
             date: new Date(`20${date}`),
-            frequency,
+            frequencyValue,
+            frequencyUnit,
             amount: Math.abs(Number(amount)) * (signSwitch ? 1 : -1)
         };
 
@@ -29,7 +31,7 @@ export const AddRecurringTransaction = () => {
 
     const onFrequencyBtnClick = (e, freq) => {
         e.preventDefault();
-        setFrequency(freq);
+        setFrequencyUnit(freq);
     }
 
 
@@ -44,14 +46,15 @@ export const AddRecurringTransaction = () => {
                     <div style={{ display: 'flex' }}>
                         <input
                             type="number"
-                            value={amount}
-                            onChange={e => setAmount(e.target.value)}
+                            value={frequencyValue}
+                            onChange={e => setFrequencyValue(e.target.value)}
                             placeholder="Enter amount..."
+                            min={1}
                         />
                         <div className="btn-toggle-group">
-                            <button className={`btn btn-toggle ${frequency === 'Weeks' ? 'active' : ''}`} onClick={(e) => onFrequencyBtnClick(e, 'Weeks')}>Weeks</button>
-                            <button className={`btn btn-toggle ${frequency === 'Months' ? 'active' : ''}`} onClick={(e) => onFrequencyBtnClick(e, 'Months')}>Months</button>
-                            <button className={`btn btn-toggle ${frequency === 'Years' ? 'active' : ''}`} onClick={(e) => onFrequencyBtnClick(e, 'Years')}>Years</button>
+                            <button className={`btn btn-toggle ${frequencyUnit === 'Weeks' ? 'active' : ''}`} onClick={(e) => onFrequencyBtnClick(e, 'Weeks')}>Weeks</button>
+                            <button className={`btn btn-toggle ${frequencyUnit === 'Months' ? 'active' : ''}`} onClick={(e) => onFrequencyBtnClick(e, 'Months')}>Months</button>
+                            <button className={`btn btn-toggle ${frequencyUnit === 'Years' ? 'active' : ''}`} onClick={(e) => onFrequencyBtnClick(e, 'Years')}>Years</button>
                         </div>
                     </div>
                 </div>

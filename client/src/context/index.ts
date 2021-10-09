@@ -1,7 +1,8 @@
 export interface Transaction {
   _id: string;
   text: string;
-  frequency?: string,
+  frequencyValue?: string,
+  frequencyUnit?: string,
   date: Date;
   createAt: Date;
 }

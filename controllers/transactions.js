@@ -16,20 +16,30 @@ exports.getTransactions = async (req, res, next) => {
     });
 
     let transactions = await db.find({
-      selector: { date: { $gte: start.toDate() }, frequency: { $exists: false } },
+      selector: { date: { $gte: start.toDate() }, frequencyUnit: { $exists: false } },
       sort: ['date']
     });
 
     transactions = await transactions.docs;
 
     let recurring = await db.find({
-      selector: {frequency: { $exists: true } },
+      selector: {frequencyUnit: { $exists: true } },
       sort: ['date']
     });
     recurring = await recurring.docs;
 
+    console.log(start);
+    const today = moment();
     recurring.forEach(transaction => {
-      console.log(moment(transaction.date).get('date'))
+      const date = moment(transaction.date);
+      const unit = transaction.frequencyUnit.slice(0, -1).toLowerCase();
+      let count = date.diff(today, unit);
+
+      if (date.isBetween(start, today, '[]')) {
+        count++;
+      }
+
+      console.log(`${transaction.text}: ${count}`);
     });
 
     return res.status(200).json({
@@ -51,11 +61,12 @@ exports.getTransactions = async (req, res, next) => {
 // @access  Public
 exports.addTransaction = async (req, res, next) => {
   try {
-    const { text, frequency, amount, date } = req.body;
+    const { text, frequencyValue, frequencyUnit, amount, date } = req.body;
     const newTransaction = {
       _id: v4(),
       text,
-      frequency,
+      frequencyValue,
+      frequencyUnit,
       amount,
       date: date || Date.now(),
       createdAt: Date.now()
