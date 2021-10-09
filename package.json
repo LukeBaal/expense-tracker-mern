@@ -23,7 +23,7 @@
     "uuid": "^7.0.2"
   },
   "devDependencies": {
-    "concurrently": "^5.1.0",
+    "concurrently": "^6.3.0",
     "nodemon": "^2.0.2"
   }
 }

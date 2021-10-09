@@ -6,6 +6,9 @@
 
 * {
   box-sizing: border-box;
+
+  --primary: #9c88ff;
+  --primary-dark: #6b5eab;
 }
 
 body {
@@ -13,7 +16,6 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   min-height: 100vh;
   margin: 0;
   font-family: 'Lato', sans-serif;
@@ -38,6 +40,15 @@ h3 {
 h4 {
   margin: 0;
   text-transform: uppercase;
+}
+
+.header-container {
+  position: fixed;
+  width: 350px;
+}
+
+.tab-panel-containr {
+  margin-top: 9em;
 }
 
 .inc-exp-container {
@@ -114,7 +125,7 @@ select {
 
 .btn {
   cursor: pointer;
-  background-color: #9c88ff;
+  background-color: var(--primary);
   box-shadow: var(--box-shadow);
   color: #fff;
   border: 0;
@@ -130,6 +141,18 @@ select {
 .btn:hover {
   outline: 0;
   background-color: rgba(133, 116, 218, 0.624);
+}
+
+.btn-toggle-group {
+  display: flex;
+}
+
+.btn-toggle-group .btn.btn-toggle {
+  margin: 0;
+}
+
+.btn.btn-toggle.active {
+  background: var(--primary-dark);
 }
 
 .list {

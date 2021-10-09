@@ -39,7 +39,7 @@ export const GlobalProvider: any = (props: GlobalContextProps): any => {
   // Actions
   async function getTransactions(filter: DateFilter): Promise<void> {
     try {
-      const res = await axios.get(
+      const res: any = await axios.get(
         `/api/v1/transactions?weeks=${filter.weeks}&months=${filter.months}`
       );
 
@@ -79,7 +79,7 @@ export const GlobalProvider: any = (props: GlobalContextProps): any => {
     };
 
     try {
-      const res = await axios.post('/api/v1/transactions', transaction, config);
+      const res: any = await axios.post('/api/v1/transactions', transaction, config);
 
       dispatch({
         type: 'ADD_TRANSACTION',

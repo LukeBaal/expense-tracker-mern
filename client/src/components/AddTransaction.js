@@ -1,6 +1,8 @@
 import React, { useState, useContext } from 'react';
 import { GlobalContext } from '../context/GlobalState';
-import Switch from './common/Switch';
+import { TextInput } from './common/TextInput';
+import { DateInput } from './common/DateInput';
+import { AmountInput } from './common/AmountInput';
 
 export const AddTransaction = () => {
   const [text, setText] = useState('');
@@ -9,17 +11,6 @@ export const AddTransaction = () => {
   const [signSwitch, setSignSwitch] = useState(false);
 
   const { loading, addTransaction, setLoading } = useContext(GlobalContext);
-
-  const setDateToday = e => {
-    const today = new Date();
-
-    let month = today.getMonth() + 1;
-    month = month < 10 ? '0' + month : month;
-
-    const date = `${today.getFullYear() % 2000}/${month}/${today.getDate()}`;
-
-    setDate(date);
-  };
 
   const onSubmit = e => {
     e.preventDefault();
@@ -38,49 +29,9 @@ export const AddTransaction = () => {
     <>
       <h3>Add new transaction</h3>
       <form onSubmit={onSubmit}>
-        <div className="form-control">
-          <label htmlFor="text">Text</label>
-          <input
-            type="text"
-            value={text}
-            onChange={e => setText(e.target.value)}
-            placeholder="Enter text..."
-          />
-        </div>
-        <div className="form-control">
-          <label htmlFor="text">Date</label>
-          <div style={{ display: 'flex' }}>
-            <div
-              className="btn"
-              style={{ width: 'initial', margin: '0', marginRight: '1em' }}
-              onClick={setDateToday}
-            >
-              Today
-            </div>
-            <input
-              type="text"
-              value={date}
-              onChange={e => setDate(e.target.value)}
-              placeholder="yy/mm/dd"
-            />
-          </div>
-        </div>
-        <div className="form-control">
-          <label htmlFor="amount">Amount</label>
-          <div style={{ display: 'flex' }}>
-            <Switch
-              active={signSwitch}
-              setActive={setSignSwitch}
-              style={{ marginTop: '0.2em', marginRight: '0.3em' }}
-            />
-            <input
-              type="number"
-              value={amount}
-              onChange={e => setAmount(e.target.value)}
-              placeholder="Enter amount..."
-            />
-          </div>
-        </div>
+        <TextInput text={text} setText={setText} label='Text' placeholder="Enter text..." />
+        <DateInput date={date} setDate={setDate} />
+        <AmountInput amount={amount} setAmount={setAmount} signSwitch={signSwitch} setSignSwitch={setSignSwitch} />
         <button className="btn" disabled={loading}>
           {loading ? (
             'Loading...'

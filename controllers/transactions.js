@@ -16,16 +16,26 @@ exports.getTransactions = async (req, res, next) => {
     });
 
     let transactions = await db.find({
-      selector: { date: { $gte: start.toDate() } },
+      selector: { date: { $gte: start.toDate() }, frequency: { $exists: false } },
       sort: ['date']
     });
 
     transactions = await transactions.docs;
 
+    let recurring = await db.find({
+      selector: {frequency: { $exists: true } },
+      sort: ['date']
+    });
+    recurring = await recurring.docs;
+
+    recurring.forEach(transaction => {
+      console.log(moment(transaction.date).get('date'))
+    });
+
     return res.status(200).json({
       success: true,
-      count: transactions.length,
-      data: transactions
+      count: transactions.length + recurring.length,
+      data: transactions.concat(recurring).sort((a, b) => new Date(a.date) - new Date(b.date))
     });
   } catch (err) {
     console.log(err);
@@ -41,10 +51,11 @@ exports.getTransactions = async (req, res, next) => {
 // @access  Public
 exports.addTransaction = async (req, res, next) => {
   try {
-    const { text, amount, date } = req.body;
+    const { text, frequency, amount, date } = req.body;
     const newTransaction = {
       _id: v4(),
       text,
+      frequency,
       amount,
       date: date || Date.now(),
       createdAt: Date.now()
