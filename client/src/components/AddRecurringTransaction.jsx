@@ -19,7 +19,7 @@ export const AddRecurringTransaction = () => {
 
         const newTransaction = {
             text,
-            date: new Date(`20${date}`),
+            date: new Date(`${date}`),
             frequencyValue,
             frequencyUnit,
             amount: Math.abs(Number(amount)) * (signSwitch ? 1 : -1)

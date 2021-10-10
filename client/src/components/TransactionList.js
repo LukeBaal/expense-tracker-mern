@@ -1,24 +1,16 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { Transaction } from './Transaction';
 
-import { GlobalContext } from '../context/GlobalState';
+import { GlobalContext,filters } from '../context/GlobalState';
 
 export const TransactionList = () => {
-  const filters = {
-    WEEK: { label: '1w', weeks: 1, months: 0 },
-    THREE_WEEKS: { label: '3w', weeks: 3, months: 0 },
-    MONTH: { label: '1m', weeks: 0, months: 1 },
-    THREE_MONTHS: { label: '3m', weeks: 0, months: 3 },
-    YEAR: { label: '1y', weeks: 0, months: 12 }
-  };
 
-  const { transactions, getTransactions } = useContext(GlobalContext);
-  const [filter, setFilter] = useState(filters.MONTH);
+  const { transactions, getTransactions, historyFilter, setHistoryFilter } = useContext(GlobalContext);
 
   useEffect(() => {
-    getTransactions(filter);
+    getTransactions(historyFilter);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter]);
+  }, [historyFilter]);
 
   return (
     <>
@@ -27,8 +19,8 @@ export const TransactionList = () => {
         <div className="form-group inline right">
           <i className="fas fa-calendar"></i>
           <select
-            defaultValue={'MONTH'}
-            onChange={e => setFilter(filters[e.target.value])}
+            defaultValue={historyFilter.id}
+            onChange={e => setHistoryFilter(filters[e.target.value])}
           >
             {Object.keys(filters).map(key => (
               <option key={filters[key].label} value={key}>
@@ -40,7 +32,7 @@ export const TransactionList = () => {
       </h3>
       <ul className="list">
         {transactions.map(transaction => (
-          <Transaction key={transaction._id} transaction={transaction} />
+          <Transaction key={transaction.event_id} transaction={transaction} />
         ))}
       </ul>
     </>

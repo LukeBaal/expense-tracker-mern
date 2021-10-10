@@ -17,7 +17,7 @@ export const AddTransaction = () => {
 
     const newTransaction = {
       text,
-      date: new Date(`20${date}`),
+      date: new Date(`${date}`),
       amount: Math.abs(Number(amount)) * (signSwitch ? 1 : -1)
     };
 

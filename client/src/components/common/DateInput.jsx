@@ -27,7 +27,7 @@ export const DateInput = props => {
               Today
             </div>
             <input
-              type="text"
+              type="date"
               value={date}
               onChange={e => setDate(e.target.value)}
               placeholder="yy/mm/dd"

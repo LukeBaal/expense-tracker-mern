@@ -9,6 +9,10 @@
 
   --primary: #9c88ff;
   --primary-dark: #6b5eab;
+  --plus-color: #2ecc71;
+  --plus-color-dark: #1b7a43;
+  --minus-color: #c0392b;
+  --minus-color-dark: #75241b;
 }
 
 body {
@@ -42,9 +46,30 @@ h4 {
   text-transform: uppercase;
 }
 
+::-webkit-scrollbar {
+  width: 0.5em;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  border-radius: 5px;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #555; 
+  border-radius: 5px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark); 
+}
+
 .header-container {
   position: fixed;
   width: 350px;
+  background-color: #f7f7f7;
 }
 
 .tab-panel-containr {
@@ -119,7 +144,7 @@ select {
 .form-group.inline.right select {
   font-size: 14px;
   height: 2em;
-  width: 3.5em;
+  width: 4em;
   padding: 0;
 }
 
@@ -143,11 +168,11 @@ select {
   background-color: rgba(133, 116, 218, 0.624);
 }
 
-.btn-toggle-group {
+.btn-group, .btn-toggle-group {
   display: flex;
 }
 
-.btn-toggle-group .btn.btn-toggle {
+.btn-group .btn, .btn-toggle-group .btn.btn-toggle {
   margin: 0;
 }
 
@@ -159,6 +184,12 @@ select {
   list-style-type: none;
   padding: 0;
   margin-bottom: 40px;
+  margin-left: -27px;
+  padding-left: 27px;
+
+  max-height: 30vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .list li {
@@ -173,11 +204,11 @@ select {
 }
 
 .list li.plus {
-  border-right: 5px solid #2ecc71;
+  border-right: 5px solid var(--plus-color);
 }
 
 .list li.minus {
-  border-right: 5px solid #c0392b;
+  border-right: 5px solid var(--minus-color);
 }
 
 .delete-btn {
@@ -196,6 +227,26 @@ select {
   transition: opacity 0.3s ease;
 }
 
+.delete-btn:hover {
+  background-color: #8a2f25;
+}
+
 .list li:hover .delete-btn {
   opacity: 1;
+}
+
+.btn.btn-plus-minus.plus {
+  background-color: var(--plus-color);
+}
+
+.btn.btn-plus-minus.plus:hover {
+  background-color: var(--plus-color-dark);
+}
+
+.btn.btn-plus-minus.minus {
+  background-color: var(--minus-color);
+}
+
+.btn.btn-plus-minus.minus:hover {
+  background-color: var(--minus-color-dark);
 }

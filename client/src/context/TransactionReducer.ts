@@ -13,6 +13,12 @@ export default (state: GlobalState, action: Action): GlobalState => {
         loading: false,
         transactions: action.payload
       };
+    case 'GET_RECURRING_TRANSACTIONS':
+      return {
+        ...state,
+        loading: false,
+        recurringTransactions: action.payload
+      };
     case 'DELETE_TRANSACTION':
       return {
         ...state,
@@ -26,6 +32,12 @@ export default (state: GlobalState, action: Action): GlobalState => {
         ...state,
         loading: false,
         transactions: [...state.transactions, action.payload]
+      };
+    case 'SET_HISTORY_FILTER':
+      console.log(state.historyFilter, action.payload)
+      return {
+        ...state,
+        historyFilter: action.payload
       };
     case 'TRANSACTION_ERROR':
       return {

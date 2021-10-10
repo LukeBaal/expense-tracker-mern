@@ -22,30 +22,72 @@ exports.getTransactions = async (req, res, next) => {
 
     transactions = await transactions.docs;
 
+    transactions = transactions.map(transaction => ({
+      ...transaction,
+      event_id: transaction._id
+    }));
+
     let recurring = await db.find({
       selector: {frequencyUnit: { $exists: true } },
       sort: ['date']
     });
     recurring = await recurring.docs;
 
-    console.log(start);
     const today = moment();
-    recurring.forEach(transaction => {
+    recurring = recurring.reduce((acc, transaction) => {
       const date = moment(transaction.date);
       const unit = transaction.frequencyUnit.slice(0, -1).toLowerCase();
-      let count = date.diff(today, unit);
-
-      if (date.isBetween(start, today, '[]')) {
-        count++;
+      
+      if (date.isBefore(start)) {
+        date.set(unit, start.get(unit));
       }
 
-      console.log(`${transaction.text}: ${count}`);
-    });
+      const events = [{
+        ...transaction,
+        event_id: v4(),
+        date: date.toDate()
+      }];
+      date.add(1, unit);
+      while (date.isBefore(today)) {
+        events.push({
+          ...transaction,
+          event_id: v4(),
+          date: date.toDate()
+        });
+        date.add(1, unit);
+      }
+      return acc.concat(events.filter(event => moment(event.date).isBetween(start, today)));
+    }, []);
 
     return res.status(200).json({
       success: true,
       count: transactions.length + recurring.length,
       data: transactions.concat(recurring).sort((a, b) => new Date(a.date) - new Date(b.date))
+    });
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({
+      success: false,
+      error: 'Server Error'
+    });
+  }
+};
+
+// @desc    Get all recurring transactions
+// @route   GET /api/v1/transactions/recurring
+// @access  Public
+exports.getRecurringTransactions = async (req, res, next) => {
+  try {
+    let recurring = await db.find({
+      selector: {frequencyUnit: { $exists: true } },
+      sort: ['date']
+    });
+    recurring = await recurring.docs;
+
+    return res.status(200).json({
+      success: true,
+      count: recurring.length,
+      data: recurring
     });
   } catch (err) {
     console.log(err);

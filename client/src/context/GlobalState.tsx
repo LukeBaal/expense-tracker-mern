@@ -1,21 +1,33 @@
 import React, { createContext, useReducer, ReactNode } from 'react';
 import TransactionReducer from './TransactionReducer';
 import axios from 'axios';
-import { GlobalState, Transaction, Action, DateFilter } from '.';
+import { GlobalState, Transaction, Action, DateFilter, HistoryFilter, HistoryFilters } from '.';
 
 interface GlobalContextProps {
   defaults?: Partial<GlobalState>;
   children?: ReactNode | ReactNode[];
 }
 
+export const filters: HistoryFilters = {
+  WEEK: { id: 'WEEK', label: '1w', weeks: 1, months: 0 },
+  THREE_WEEKS: { id: 'THREE_WEEKS', label: '3w', weeks: 3, months: 0 },
+  MONTH: { id: 'MONTH', label: '1m', weeks: 0, months: 1 },
+  THREE_MONTHS: { id: 'THREE_MONTHS', label: '3m', weeks: 0, months: 3 },
+  YEAR: { id: 'YEAR', label: '1y', weeks: 0, months: 12 }
+};
+
 const initialState: GlobalState = {
   transactions: [],
+  recurringTransactions: [],
+  historyFilter: filters.MONTH, 
   error: null,
   loading: true,
   setLoading: () => null,
   getTransactions: (filter: DateFilter) => null,
+  getRecurringTransactions: () => null,
   addTransaction: (transaction: Transaction) => {},
-  deleteTransaction: (id: string) => {}
+  deleteTransaction: (id: string) => {},
+  setHistoryFilter: () => {}
 };
 
 // Create context
@@ -45,6 +57,24 @@ export const GlobalProvider: any = (props: GlobalContextProps): any => {
 
       dispatch({
         type: 'GET_TRANSACTIONS',
+        payload: res.data.data
+      });
+    } catch (err) {
+      dispatch({
+        type: 'TRANSACTION_ERROR',
+        payload: 'ERROR' //err.response.data.error
+      });
+    }
+  }
+
+  async function getRecurringTransactions(): Promise<void> {
+    try {
+      const res: any = await axios.get(
+        `/api/v1/transactions/recurring`
+      );
+
+      dispatch({
+        type: 'GET_RECURRING_TRANSACTIONS',
         payload: res.data.data
       });
     } catch (err) {
@@ -93,16 +123,27 @@ export const GlobalProvider: any = (props: GlobalContextProps): any => {
     }
   }
 
+  function setHistoryFilter(historyFilter: HistoryFilter) {
+    dispatch({
+      type: 'SET_HISTORY_FILTER',
+      payload: historyFilter
+    });
+  }
+
   return (
     <GlobalContext.Provider
       value={{
         transactions: state.transactions,
+        recurringTransactions: state.recurringTransactions,
+        historyFilter: state.historyFilter,
         error: state.error,
         loading: state.loading,
         setLoading,
         getTransactions,
+        getRecurringTransactions,
         deleteTransaction,
-        addTransaction
+        addTransaction,
+        setHistoryFilter
       }}
     >
       {props.children}
