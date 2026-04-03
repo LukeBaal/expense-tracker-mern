@@ -1,6 +1,13 @@
-FROM node:16-alpine3.14
+FROM node:12-alpine3.14
 
 WORKDIR /usr/src/app
+
+ARG PORT
+ARG POUCH_URI
+
+ENV NODE_ENV=production
+ENV PORT=$PORT
+ENV POUCH_URI=$POUCH_URI
 
 COPY package*.json ./
 
@@ -14,6 +21,6 @@ COPY . .
 
 RUN npm --prefix ./client run build
 
-EXPOSE 5000
+EXPOSE $PORT
 
 CMD ["node", "server.js"]

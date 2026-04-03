@@ -1,0 +1,8 @@
+version: '2'
+
+services:
+  expense-tracker:
+    image: lukebaal/expense-tracker:latest
+    env_file: ./config/config.env
+    ports:
+      - 5100:5100

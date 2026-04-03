@@ -37,7 +37,7 @@ exports.getTransactions = async (req, res, next) => {
     recurring = recurring.reduce((acc, transaction) => {
       const date = moment(transaction.date);
       const unit = transaction.frequencyUnit.slice(0, -1).toLowerCase();
-      
+
       if (date.isBefore(start)) {
         date.set(unit, start.get(unit));
       }
